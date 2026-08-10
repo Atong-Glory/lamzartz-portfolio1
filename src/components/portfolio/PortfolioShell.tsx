@@ -6,22 +6,33 @@ import Footer from '@/components/portfolio/Footer';
 import ScrollProgress from '@/components/portfolio/ScrollProgress';
 import CustomCursor from '@/components/portfolio/CustomCursor';
 import BackToTop from '@/components/portfolio/BackToTop';
+import { PerformanceModeProvider } from '@/lib/PerformanceModeContext';
+import PerformanceToggle from '@/components/portfolio/PerformanceToggle';
+import RecruiterPanel from '@/components/portfolio/RecruiterPanel';
 
 export default function PortfolioShell({ children }: { children: React.ReactNode }) {
   return (
     <PortfolioLoader>
-      <div className="grain-overlay min-h-screen flex flex-col bg-background">
-        <ScrollProgress />
-        <CustomCursor />
-        <Navigation />
+      <PerformanceModeProvider>
+        <div className="grain-overlay min-h-screen flex flex-col bg-background">
+          <ScrollProgress />
+          <CustomCursor />
+          <Navigation />
+          <div className="absolute top-4 right-4 z-50 flex gap-3 items-center">
+            <PerformanceToggle />
+            <div className="hidden md:block">
+              <RecruiterPanel />
+            </div>
+          </div>
 
-        <main id="main-content" className="flex-1">
-          {children}
-        </main>
+          <main id="main-content" className="flex-1">
+            {children}
+          </main>
 
-        <Footer />
-        <BackToTop />
-      </div>
+          <Footer />
+          <BackToTop />
+        </div>
+      </PerformanceModeProvider>
     </PortfolioLoader>
   );
 }

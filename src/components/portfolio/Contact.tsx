@@ -188,6 +188,13 @@ export default function Contact() {
                     <p id="name-error" className="mt-1 font-body text-xs text-destructive" role="alert">{fieldErrors.name}</p>
                   )}
                 </div>
+                <div className="mt-2 text-sm text-muted-foreground">
+                  {purpose ? (
+                    <p>Will be routed to the <strong>{purpose === 'engineering' ? 'Engineering' : purpose === 'art' ? 'Art' : purpose === 'job' ? 'Jobs' : 'General'}</strong> inbox.</p>
+                  ) : (
+                    <p>Will be routed to the general inbox.</p>
+                  )}
+                </div>
                 <div>
                   <label htmlFor="email" className="block font-body text-xs tracking-[0.15em] uppercase text-muted-foreground/60 mb-2">
                     Email

@@ -1,8 +1,9 @@
 import PortfolioShell from '@/components/portfolio/PortfolioShell';
-import Hero from '@/components/portfolio/Hero';
+import HeroLoader from '@/components/portfolio/HeroLoader';
 import About from '@/components/portfolio/About';
+import LiveSketchReplay from '@/components/portfolio/LiveSketchReplay';
 import Services from '@/components/portfolio/Services';
-import BlueprintToPortrait from '@/components/portfolio/BlueprintToPortrait';
+import BlueprintLoader from '@/components/portfolio/BlueprintLoader';
 import Process from '@/components/portfolio/Process';
 import Projects from '@/components/portfolio/Projects';
 import Skills from '@/components/portfolio/Skills';
@@ -10,16 +11,24 @@ import StatsCounter from '@/components/portfolio/StatsCounter';
 import Testimonials from '@/components/portfolio/Testimonials';
 import Experience from '@/components/portfolio/Experience';
 import Contact from '@/components/portfolio/Contact';
+import NarrationDemo from '@/components/portfolio/NarrationDemo';
+import ProofOfWork from '@/components/portfolio/ProofOfWork';
+import InteractiveCaseStudies from '@/components/portfolio/InteractiveCaseStudies';
 
 export default function Home() {
   return (
     <PortfolioShell>
-      <Hero />
+      <HeroLoader />
 
       {/* Diversified transition: wide gradient line */}
       <div className="gold-divider-wide" />
 
       <About />
+
+      {/* Live sketch replay prototype */}
+      <LiveSketchReplay />
+
+      <NarrationDemo src="/audio/demo-narration.mp3" transcript={`This is a demo narration transcript. Replace with real content.`} />
 
       {/* Transition: asymmetric accent */}
       <div className="max-w-6xl mx-auto px-6">
@@ -29,7 +38,7 @@ export default function Home() {
       <Services />
 
       {/* Blueprint to Portrait interactive section */}
-      <BlueprintToPortrait />
+      <BlueprintLoader />
 
       {/* Transition: gold dot + line */}
       <div className="flex items-center justify-center gap-3 py-1">
@@ -41,6 +50,10 @@ export default function Home() {
       <Process />
 
       <Projects />
+
+      <ProofOfWork />
+
+      <InteractiveCaseStudies />
 
       {/* Transition: wide gradient line */}
       <div className="gold-divider-wide" />

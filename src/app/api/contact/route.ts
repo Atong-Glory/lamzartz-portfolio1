@@ -91,10 +91,19 @@ export async function POST(request: Request) {
       ? ` [${sanitizedPurpose}]`
       : '';
 
+    // Smart routing: map purpose to recipient env var overrides
+    const recipientByPurpose: Record<string, string | undefined> = {
+      engineering: process.env.CONTACT_EMAIL_ENGINEERING,
+      art: process.env.CONTACT_EMAIL_ART,
+      job: process.env.CONTACT_EMAIL_JOB,
+    };
+
+    const recipient = (sanitizedPurpose && recipientByPurpose[sanitizedPurpose.toLowerCase()]) || process.env.CONTACT_EMAIL || 'hello@lamzartz.com';
+
     // Send email notification
     const { error: sendError } = await resend.emails.send({
       from: 'LAMZ ARTZ Portfolio <onboarding@resend.dev>',
-      to: process.env.CONTACT_EMAIL || 'hello@lamzartz.com',
+      to: recipient,
       replyTo: sanitizedEmail,
       subject: `Portfolio Contact${purposeLabel}: ${sanitizedName}`,
       html: `
@@ -137,6 +146,16 @@ export async function POST(request: Request) {
         { status: 500 }
       );
     }
+
+    // Log contact event to Redis audit list if configured
+    try {
+      const { default: redisClient } = await import('@/lib/redisClient');
+      if (redisClient) {
+        const entry = `${new Date().toISOString()} CONTACT from=${sanitizedEmail} purpose=${sanitizedPurpose || 'none'} recipient=${recipient}`;
+        await redisClient.lpush('client_demo:audits', entry);
+        await redisClient.ltrim('client_demo:audits', 0, 999);
+      }
+    } catch {}
 
     return NextResponse.json(
       { success: true, message: 'Message received. Thank you.' },

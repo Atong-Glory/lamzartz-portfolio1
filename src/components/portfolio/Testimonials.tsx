@@ -1,6 +1,6 @@
-'use client';
+ 'use client';
 
-import { useRef, useState, useEffect } from 'react';
+import { useRef, useState, useEffect, useCallback } from 'react';
 import ScrollReveal from '@/components/portfolio/ScrollReveal';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
@@ -69,6 +69,32 @@ export default function Testimonials() {
     });
   };
 
+  const handleKeyDown = useCallback((e: React.KeyboardEvent<HTMLDivElement>) => {
+    const el = scrollRef.current;
+    if (!el) return;
+
+    switch (e.key) {
+      case 'ArrowLeft':
+        e.preventDefault();
+        scroll('left');
+        break;
+      case 'ArrowRight':
+        e.preventDefault();
+        scroll('right');
+        break;
+      case 'Home':
+        e.preventDefault();
+        el.scrollTo({ left: 0, behavior: 'smooth' });
+        break;
+      case 'End':
+        e.preventDefault();
+        el.scrollTo({ left: el.scrollWidth, behavior: 'smooth' });
+        break;
+      default:
+        break;
+    }
+  }, []);
+
   return (
     <section id="testimonials" className="section-padding bg-background">
       <div className="max-w-6xl mx-auto px-6">
@@ -91,7 +117,12 @@ export default function Testimonials() {
         {/* Mobile: horizontal scroll with controls */}
         <div className="md:hidden relative">
           <div
+            id="testimonials-scroll"
             ref={scrollRef}
+            role="region"
+            aria-label="Testimonials carousel"
+            tabIndex={0}
+            onKeyDown={handleKeyDown}
             className="flex gap-5 overflow-x-auto snap-x snap-mandatory scrollbar-hide pb-4 -mx-2 px-2"
             style={{
               scrollbarWidth: 'none',
@@ -129,6 +160,7 @@ export default function Testimonials() {
             <button
               onClick={() => scroll('left')}
               disabled={!canScrollLeft}
+              aria-controls="testimonials-scroll"
               className="w-10 h-10 border border-border flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary/30 transition-all duration-300 disabled:opacity-20 disabled:cursor-not-allowed"
               aria-label="Scroll left"
             >
@@ -137,6 +169,7 @@ export default function Testimonials() {
             <button
               onClick={() => scroll('right')}
               disabled={!canScrollRight}
+              aria-controls="testimonials-scroll"
               className="w-10 h-10 border border-border flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary/30 transition-all duration-300 disabled:opacity-20 disabled:cursor-not-allowed"
               aria-label="Scroll right"
             >
